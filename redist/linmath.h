@@ -4,7 +4,7 @@
 #define _LINMATH_H
 
 #if !defined(__FreeBSD__) && !defined(__APPLE__)
-#include <malloc.h>
+#include <stdlib.h>
 #endif
 #include <stdbool.h>
 #include <stdint.h>

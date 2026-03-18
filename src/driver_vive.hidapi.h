@@ -185,7 +185,7 @@ static bool setup_hotplug(SurviveViveData *sv) { return true; }
 
 static inline void survive_close_usb_device(struct SurviveUSBInfo *usbInfo) {
 	for (int j = 0; j < 8; j++) {
-		hid_close(usbInfo->handle->interfaces[j]);
+		if(usbInfo->handle->interfaces[j]) if(usbInfo->handle->interfaces[j]) hid_close(usbInfo->handle->interfaces[j]);
 	}
 
 	free(usbInfo->handle);

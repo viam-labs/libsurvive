@@ -1187,10 +1187,8 @@ static ButtonQueueEntry *incrementAndPostButtonQueue(SurviveObject *so) {
 	}
 
 	if ((ctx->buttonQueue.nextWriteIndex + 1) % BUTTON_QUEUE_MAX_LEN == ctx->buttonQueue.nextReadIndex) {
-		// There's not enough space to write this entry.  Clear it out and move along
-		SV_WARN("Button buffer full");
-		memset(entry, 0, sizeof(ButtonQueueEntry));
-		return 0;
+		// Buffer full — axis/buttonmask already updated above, just skip queueing.
+		return prepareNextButtonEvent(so);
 	}
 	entry->isPopulated = 1;
 	ctx->buttonQueue.nextWriteIndex++;
